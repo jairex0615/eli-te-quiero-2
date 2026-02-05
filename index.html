@@ -14,12 +14,13 @@ body {
   display:flex;
   justify-content:center;
   align-items:center;
-  background: url('fondo.jpg') no-repeat center center fixed;
+  background: url('fondo.jpg') no-repeat center center;
   background-size: cover;
   font-family:'Poppins', sans-serif;
   overflow:hidden;
   position:relative;
 }
+
 
 .envelope {
   width:340px;
@@ -92,7 +93,8 @@ body {
   max-width:400px;
 background:
   linear-gradient(145deg, rgba(235, 229, 219, 0.9), rgba(255,240,245,0.9)),
-  url("carta.jpg") center/cover no-repeat;
+  url("carta.jpg") center/contain no-repeat;
+
 
   border-radius:25px;
   padding:30px 25px;
@@ -172,6 +174,68 @@ background:
 @keyframes float {
   from { transform: translateY(100vh) scale(1); opacity:1; }
   to { transform: translateY(-10vh) scale(1.5); opacity:0; }
+}
+@media (max-width: 480px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .envelope {
+    width: 280px;
+    height: 180px;
+  }
+
+  .envelope::before {
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #c62828;
+  }
+
+  .envelope .seal {
+    top: 70px;
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+
+  .envelope .text {
+    font-size: 12px;
+    bottom: 10px;
+  }
+
+  .card {
+    max-width: 92%;
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+
+  .card h1 {
+    font-size: 1.6em;
+  }
+
+  .card h2 {
+    font-size: 1.1em;
+  }
+
+  .card p {
+    font-size: 0.95em;
+  }
+
+  .timer {
+    font-size: 0.9em;
+    padding: 6px 14px;
+  }
+
+  .heart {
+    font-size: 18px;
+  }
+}
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    min-height: 100vh;
+  }
 }
 </style>
 </head>
